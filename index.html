@@ -331,7 +331,7 @@
                                 <i data-lucide="table-2" class="w-4 h-4 text-purple-800"></i>
                             </div>
                             <h3 class="font-bold text-base text-slate-950 leading-snug mb-2">Tableau de synthèse BTS SIO SISR</h3>
-                            <p class="text-xs text-slate-800 leading-relaxed mb-4">Cartographie des compétences acquises et validées durant la formation et lors des stages professionnels.</p>
+                            <p class="text-xs text-slate-800 leading-relaxed mb-4">Lien entre mes trois réalisations, ma veille et les six compétences du référentiel.</p>
                         </div>
                         <div class="pt-3 border-t border-purple-900/15" onclick="event.stopPropagation()">
                             <button onclick="openProjectModal('tableauE5')" class="w-full py-2 px-3 rounded bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
@@ -930,7 +930,7 @@ interface GigabitEthernet0/1
                 badge: "Épreuve E5 • Tableau de synthèse BTS SIO SISR",
                 badgeColor: "bg-purple-500/15 text-purple-300 border-purple-500/30",
                 title: "Tableau de synthèse des compétences — BTS SIO SISR",
-                context: "Cartographie complète reliant chacune des 6 compétences du référentiel officiel aux preuves concrètes issues de mon stage E2SE, de mon TP HSRP, de ma veille et de mon projet personnel.",
+                context: "Ce tableau relie mes trois réalisations (TP HSRP, stage Intune et PowerShell, projet de supervision et sauvegarde) et ma veille aux six compétences du référentiel.",
                 isTableauReferentiel: true
             }
         };
@@ -957,37 +957,37 @@ interface GigabitEthernet0/1
                                 <tr class="hover:bg-slate-800/40 transition-colors">
                                     <td class="py-3 px-4 font-bold text-white align-top">Gérer le patrimoine informatique</td>
                                     <td class="py-3 px-4 leading-relaxed">
-                                        <strong class="text-sky-300">Projet personnel & Stage E2SE :</strong> Gestion et administration du parc de machines virtuelles Debian 13 sur Proxmox VE 9.2 (SRV-SERVICES, SRV-SUPERVISION, SRV-SAUVEGARDE) et déploiement via Microsoft Intune de Revit, AutoCAD, SketchUp, SpeechExec et GLPI-Agent, avec un script PowerShell qui garde les postes conformes.
+                                        <strong class="text-sky-300">Projet personnel & Stage E2SE :</strong> mes machines virtuelles Debian 13 sur Proxmox VE 9.2 (SRV-SERVICES, SRV-SUPERVISION, SRV-SAUVEGARDE) et le déploiement de logiciels avec Intune, avec un script PowerShell qui garde les postes conformes.
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/40 transition-colors">
                                     <td class="py-3 px-4 font-bold text-white align-top">Répondre aux incidents et aux demandes</td>
                                     <td class="py-3 px-4 leading-relaxed">
-                                        <strong class="text-emerald-300">Stage E2SE & Projet personnel :</strong> Analyse de codes d'erreur (Teams, Firefox, Chrome, Microsoft 365), suppression de profils en cache dans un Entra ID hybride, dépannage de postes, et mise en place de la supervision Zabbix 7.0 avec alertes Discord en moins de 2 minutes pour une résolution proactive.
+                                        <strong class="text-emerald-300">Stage E2SE & Projet personnel :</strong> analyse de codes d'erreur de déploiement (stage) et supervision Zabbix 7.0 avec alertes Discord en moins de 2 minutes (projet personnel).
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/40 transition-colors">
                                     <td class="py-3 px-4 font-bold text-white align-top">Développer la présence en ligne de l'organisation</td>
                                     <td class="py-3 px-4 leading-relaxed">
-                                        <strong class="text-amber-300">Projet personnel :</strong> Déploiement et sécurisation d'un serveur collaboratif Nextcloud conteneurisé sous Docker, accessible via un proxy inverse NGINX avec chiffrement SSL/TLS.
+                                        <strong class="text-amber-300">Projet personnel :</strong> serveur collaboratif Nextcloud sous Docker, publié derrière NGINX en HTTPS.
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/40 transition-colors">
                                     <td class="py-3 px-4 font-bold text-white align-top">Travailler en mode projet</td>
                                     <td class="py-3 px-4 leading-relaxed">
-                                        <strong class="text-purple-300">Projet personnel & TP HSRP :</strong> Rédaction de cahiers des charges, planification des tâches, structuration de documentations techniques complètes (24 pages) et exécution de protocoles de tests (T1 à T9).
+                                        <strong class="text-purple-300">Projet personnel :</strong> cahier des charges, documentation technique de 24 pages et tests de recette (T1 à T9).
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/40 transition-colors">
                                     <td class="py-3 px-4 font-bold text-white align-top">Mettre à disposition un service informatique sécurisé</td>
                                     <td class="py-3 px-4 leading-relaxed">
-                                        <strong class="text-sky-300">TP HSRP & Projet personnel :</strong> Mise en œuvre d'une haute disponibilité réseau (protocole HSRP sur Cisco 1941) et sécurisation robuste des services (pare-feu UFW, Fail2ban, SSH par clé et sauvegardes chiffrées nocturnes via restic).
+                                        <strong class="text-sky-300">TP HSRP & Projet personnel :</strong> haute disponibilité de la passerelle avec HSRP, pare-feu UFW, Fail2ban, SSH par clé et sauvegardes chiffrées avec restic.
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-slate-800/40 transition-colors">
                                     <td class="py-3 px-4 font-bold text-white align-top">Organiser son développement professionnel</td>
                                     <td class="py-3 px-4 leading-relaxed">
-                                        <strong class="text-emerald-300">Veille & Projet personnel :</strong> Veille structurée autour de 9 sources regroupées dans Feedbro (2 collections, consultées plusieurs fois par semaine), 3 fiches de veille appliquées (CERT-FR, Entra ID, patch management), tests des nouveautés sur mon lab Proxmox et Packet Tracer, et documentation de mes résolutions d'incidents. Mon projet Nextcloud est né de cette démarche.
+                                        <strong class="text-emerald-300">Veille technologique :</strong> 9 sources regroupées dans Feedbro, 3 fiches de veille (CERT-FR, Entra ID, patch management) et tests des nouveautés sur mon lab. Mon projet Nextcloud est né de cette démarche.
                                     </td>
                                 </tr>
                             </tbody>
