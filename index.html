@@ -103,7 +103,7 @@
                         <ul class="space-y-2 text-xs font-mono text-slate-300 mb-8">
                             <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>Parcours académique & stages (2022–2027)</span></li>
                             <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>Documentations techniques & Cahier des charges</span></li>
-                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>Compétences SISR & Veille technologique</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>Tableau de synthèse du référentiel & Veille technologique</span></li>
                         </ul>
                     </div>
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-emerald-400 font-semibold text-sm">
@@ -342,77 +342,13 @@
                 </div>
             </div>
 
-            <!-- 3. COMPÉTENCES -->
-            <div class="mb-16">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400"><i data-lucide="cpu" class="w-5 h-5"></i></div>
-                    <div>
-                        <h2 class="text-xl font-bold text-white">3. Compétences Techniques (SISR)</h2>
-                        <p class="text-xs text-slate-400">Domaines d'expertise acquis en formation et en stage</p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div class="rounded-xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/50 p-5 transition-colors">
-                        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-800">
-                            <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="network" class="w-4 h-4"></i></div>
-                            <h3 class="font-bold text-white text-base">Réseaux & VPN</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">HSRP / Haute Disponibilité</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Cisco IOS / Packet Tracer</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">VLAN 802.1Q / Subnetting</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Tailscale Subnet Router</span>
-                        </div>
-                    </div>
-
-                    <div class="rounded-xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 p-5 transition-colors">
-                        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-800">
-                            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="terminal" class="w-4 h-4"></i></div>
-                            <h3 class="font-bold text-white text-base">Système & Conteneurs</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Debian 13 (CLI / systemd)</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Docker & Docker Compose</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">NGINX Reverse Proxy SSL</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Intune & PowerShell</span>
-                        </div>
-                    </div>
-
-                    <div class="rounded-xl bg-slate-900/90 border border-slate-800 hover:border-purple-500/50 p-5 transition-colors">
-                        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-800">
-                            <div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center"><i data-lucide="shield" class="w-4 h-4"></i></div>
-                            <h3 class="font-bold text-white text-base">Sécurité & Sauvegarde</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Pare-feu UFW</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Fail2ban (jail sshd)</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Durcissement SSH / SFTP</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Restic (Chiffrement)</span>
-                        </div>
-                    </div>
-
-                    <div class="rounded-xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 p-5 transition-colors">
-                        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-800">
-                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center"><i data-lucide="activity" class="w-4 h-4"></i></div>
-                            <h3 class="font-bold text-white text-base">Virtualisation & Supervision</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Proxmox VE 9.2</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Zabbix 7.0 + Agent 2</span>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono">Webhooks Discord</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. VEILLE TECHNOLOGIQUE -->
+            <!-- 3. VEILLE TECHNOLOGIQUE -->
             <div>
                 <div class="flex items-center justify-between flex-wrap gap-2 mb-6">
                     <div class="flex items-center gap-3">
                         <div class="p-2 rounded-lg bg-purple-500/10 text-purple-400"><i data-lucide="radar" class="w-5 h-5"></i></div>
                         <div>
-                            <h2 class="text-xl font-bold text-white">4. Veille Technologique</h2>
+                            <h2 class="text-xl font-bold text-white">3. Veille Technologique</h2>
                             <p class="text-xs text-slate-400">Organisation du développement professionnel et suivi des menaces sur les parcs Windows</p>
                         </div>
                     </div>
