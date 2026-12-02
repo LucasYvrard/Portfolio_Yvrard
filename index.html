@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
@@ -43,6 +43,36 @@
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+    
+        /* DIAPORAMA E6 */
+        #slideshow { position: fixed; inset: 0; z-index: 60; background: #050810; display: none; overflow: hidden; }
+        #slideshow.open { display: block; }
+        #ss-stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+        .ss-slide { width: 1920px; height: 1080px; padding: 128px; display: flex; flex-direction: column; gap: 40px; background: #0b1220; color: #e6edf7; font-family: 'Inter', sans-serif; }
+        .ss-slide.alt { background: #111a2e; }
+        .ss-slide.accent { background: #34d399; color: #0b1220; }
+        .ss-slide h1, .ss-slide h2, .ss-slide h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; margin: 0; }
+        .ss-slide h1 { font-size: 92px; line-height: 1.1; }
+        .ss-slide h2 { font-size: 64px; line-height: 1.1; }
+        .ss-slide h3 { font-size: 36px; color: #38bdf8; }
+        .ss-slide p, .ss-slide li { font-size: 30px; line-height: 1.4; margin: 0; }
+        .ss-slide ul { margin: 0; padding-left: 36px; display: flex; flex-direction: column; gap: 14px; list-style: disc; }
+        .ss-kicker { font-size: 26px !important; color: #38bdf8; letter-spacing: .08em; text-transform: uppercase; }
+        .ss-muted { color: #94a3b8; }
+        .ss-ip { font-size: 26px !important; color: #34d399; font-family: 'JetBrains Mono', monospace; }
+        .ss-cards { display: flex; gap: 32px; }
+        .ss-card { flex: 1; background: #17223a; border: 2px solid #24335a; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+        .ss-card p, .ss-card li { font-size: 28px; color: #cbd5e1; }
+        .ss-slide table { border-collapse: collapse; width: 100%; }
+        .ss-slide th, .ss-slide td { padding: 16px 24px; font-size: 28px; text-align: left; border-bottom: 2px solid #24335a; }
+        .ss-slide th { color: #38bdf8; }
+        .ss-slide.accent h2 { color: #0b1220; }
+        .ss-slide.accent li { font-size: 32px; }
+        #ss-bar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; opacity: .35; transition: opacity .2s; z-index: 5; }
+        #ss-bar:hover { opacity: 1; }
+        #ss-bar button { width: 36px; height: 36px; border-radius: 8px; color: #cbd5e1; display: flex; align-items: center; justify-content: center; }
+        #ss-bar button:hover { background: #1e293b; color: #fff; }
+        #ss-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #94a3b8; min-width: 48px; text-align: center; }
     </style>
 </head>
 <body class="bg-tech-grid min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
@@ -458,6 +488,9 @@
                         <button onclick="openCahierDesCharges()" class="px-4 py-2.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
                             <i data-lucide="clipboard-list" class="w-4 h-4"></i><span>Afficher le Cahier des Charges</span>
                         </button>
+                        <button onclick="openSlideshow()" class="px-4 py-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="presentation" class="w-4 h-4"></i><span>Lancer le diaporama</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -524,6 +557,18 @@
             </div>
         </div>
     </footer>
+
+        <!-- DIAPORAMA E6 -->
+    <div id="slideshow">
+        <div id="ss-stage"></div>
+        <div id="ss-bar">
+            <button onclick="ssPrev()" aria-label="Précédent"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <span id="ss-count">1 / 7</span>
+            <button onclick="ssNext()" aria-label="Suivant"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            <button onclick="ssFullscreen()" aria-label="Plein écran"><i data-lucide="maximize" class="w-4 h-4"></i></button>
+            <button onclick="closeSlideshow()" aria-label="Fermer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+    </div>
 
     <!-- MODALE GLOBALE CENTRÉE -->
     <div id="global-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
@@ -1138,6 +1183,103 @@ interface GigabitEthernet0/1
             `).join('');
             lucide.createIcons();
         }
+
+        
+        // ===== DIAPORAMA E6 =====
+        const ssSlides = [
+            `<section class="ss-slide" style="justify-content:center">
+                <p class="ss-kicker">Épreuve E6 • BTS SIO option SISR</p>
+                <h1>Supervision et sauvegarde d'une infrastructure de services</h1>
+                <p class="ss-muted">Nextcloud, Zabbix 7.0, restic • Proxmox VE 9.2 • Debian 13</p>
+                <p>Lucas Yvrard</p>
+            </section>`,
+            `<section class="ss-slide alt">
+                <h2>Un Nextcloud sans suivi ni protection</h2>
+                <div class="ss-cards">
+                    <div class="ss-card"><h3>Le besoin</h3><p>Nextcloud tournait déjà dans Docker depuis un TP. Si le serveur s'arrête, personne n'est prévenu. Si les données disparaissent, rien n'est prévu pour les récupérer.</p></div>
+                    <div class="ss-card"><h3>Mes objectifs</h3><ul><li>Superviser 3 serveurs avec Zabbix 7.0</li><li>Alerte Discord en moins de 2 minutes</li><li>Sauvegarde nocturne chiffrée sur un serveur séparé</li><li>Sécuriser tous les accès</li></ul></div>
+                </div>
+            </section>`,
+            `<section class="ss-slide">
+                <h2>3 VM Debian 13 dans le VLAN 22</h2>
+                <p class="ss-muted">Proxmox VE 9.2 • 172.31.22.0/24 • adresses fixes</p>
+                <div class="ss-cards">
+                    <div class="ss-card"><h3>SRV-SERVICES</h3><p class="ss-ip">172.31.22.11</p><p>Nextcloud, MariaDB et NGINX (HTTPS) dans Docker. Client restic.</p></div>
+                    <div class="ss-card"><h3>SRV-SUPERVISION</h3><p class="ss-ip">172.31.22.12</p><p>Zabbix 7.0, alertes Discord, routeur de sous-réseau Tailscale.</p></div>
+                    <div class="ss-card"><h3>SRV-SAUVEGARDE</h3><p class="ss-ip">172.31.22.13</p><p>Dépôt restic en SFTP, compte sans shell.</p></div>
+                </div>
+                <p class="ss-muted">Accès : depuis l'école en 172.31.99.1, depuis chez moi via Tailscale.</p>
+            </section>`,
+            `<section class="ss-slide alt">
+                <h2>Supervision : Zabbix 7.0 et alertes Discord</h2>
+                <div class="ss-cards">
+                    <div class="ss-card"><h3>Surveillé</h3><p>Agent Zabbix 2 sur les 3 serveurs : disponibilité, charge, disque et service Docker.</p></div>
+                    <div class="ss-card"><h3>Sonde HTTPS</h3><p>Test de Nextcloud toutes les 20 secondes. Alerte Haute après 3 échecs.</p></div>
+                    <div class="ss-card"><h3>Alerte</h3><p>Message Discord en moins de 2 minutes, puis message « Resolved » au retour à la normale.</p></div>
+                </div>
+            </section>`,
+            `<section class="ss-slide">
+                <h2>Sauvegarde restic et sécurisation</h2>
+                <div class="ss-cards">
+                    <div class="ss-card"><h3>Sauvegarde</h3><ul><li>Timer systemd à 02h00</li><li>Nextcloud en mode maintenance, dump MariaDB</li><li>Dépôt chiffré et dédupliqué sur SRV-SAUVEGARDE</li><li>7 quotidiennes et 4 hebdomadaires gardées</li></ul></div>
+                    <div class="ss-card"><h3>Sécurité</h3><ul><li>ufw : tout refusé par défaut</li><li>Fail2ban : ban après 5 échecs</li><li>SSH par clé, pas de connexion root</li><li>Clé restic limitée à internal-sftp</li></ul></div>
+                </div>
+            </section>`,
+            `<section class="ss-slide alt">
+                <h2>Recette : tests T1 à T9 validés</h2>
+                <table>
+                    <tr><th>Tests</th><th>Vérification</th></tr>
+                    <tr><td>T1-T2</td><td>Arrêt puis redémarrage de Nextcloud : alerte et « Resolved »</td></tr>
+                    <tr><td>T3</td><td>Arrêt de SRV-SAUVEGARDE : alertes, puis retour à la normale</td></tr>
+                    <tr><td>T4-T5</td><td>Snapshot à 02h00, restauration d'un fichier au même SHA-256</td></tr>
+                    <tr><td>T6-T7</td><td>Bannissement Fail2ban, scan nmap : seuls les ports prévus</td></tr>
+                    <tr><td>T8-T9</td><td>SSH refusé sans clé et pour root, compte jury fonctionnel</td></tr>
+                </table>
+            </section>`,
+            `<section class="ss-slide">
+                <h2>Limites et améliorations</h2>
+                <ul><li>Docker contourne ufw : règles à ajouter dans la chaîne DOCKER-USER</li><li>Certificat HTTPS auto-signé</li><li>Interface Zabbix en HTTP sur le réseau interne</li><li>Copie du dépôt restic hors de Proxmox faite à la main</li></ul>
+                <p>Merci de votre attention.</p>
+            </section>`
+        ];
+        let ssIndex = 0;
+
+        function ssRender() {
+            document.getElementById('ss-stage').innerHTML = ssSlides[ssIndex];
+            document.getElementById('ss-count').textContent = (ssIndex + 1) + ' / ' + ssSlides.length;
+        }
+        function ssFit() {
+            const k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            document.getElementById('ss-stage').style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+        }
+        function openSlideshow() {
+            ssIndex = 0; ssRender(); ssFit();
+            document.getElementById('slideshow').classList.add('open');
+            document.body.classList.add('modal-open');
+            lucide.createIcons();
+        }
+        function closeSlideshow() {
+            document.getElementById('slideshow').classList.remove('open');
+            document.body.classList.remove('modal-open');
+            if (document.fullscreenElement) document.exitFullscreen();
+        }
+        function ssNext() { if (ssIndex < ssSlides.length - 1) { ssIndex++; ssRender(); } }
+        function ssPrev() { if (ssIndex > 0) { ssIndex--; ssRender(); } }
+        function ssFullscreen() {
+            const el = document.getElementById('slideshow');
+            if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen && el.requestFullscreen();
+        }
+        window.addEventListener('resize', ssFit);
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('slideshow').classList.contains('open')) return;
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); ssNext(); }
+            else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); ssPrev(); }
+            else if (e.key === 'Escape') { closeSlideshow(); }
+        });
+        document.getElementById('slideshow').addEventListener('click', function(e) {
+            if (e.target.closest('#ss-bar')) return;
+            if (e.clientX > window.innerWidth / 2) ssNext(); else ssPrev();
+        });
 
         window.onload = function() { switchView('home'); renderPannes(); };
     </script>
